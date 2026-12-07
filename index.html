@@ -17,6 +17,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #sc b:first-child{color:#4db0ff}#sc b:last-child{color:#ff8a45}
 #tm{font-size:clamp(16px,2.5vw,22px)}
 #msg{position:fixed;left:0;right:0;top:32%;text-align:center;font-size:clamp(40px,9vw,96px);font-weight:700;color:#ffd24a;text-shadow:0 4px 20px #000a;pointer-events:none}
+#netNotice{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 58px);left:50%;transform:translateX(-50%);width:min(92vw,560px);padding:10px 15px;border:1px solid #ffffff55;border-radius:12px;background:#081727ee;color:#fff;text-align:center;font-weight:700;box-shadow:0 8px 26px #0008;display:none;pointer-events:none}
 #bw{position:fixed;left:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:min(220px,40vw);color:#fff;font-size:14px;pointer-events:none}
 #bb{height:12px;background:#0008;border-radius:6px;overflow:hidden;margin-top:4px}
 #bf{height:100%;width:34%;background:#ffd24a}
@@ -28,8 +29,20 @@ button{font:inherit;font-weight:700;cursor:pointer}
 #go:focus-visible,#fp:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 #fp,#rg,#cg,#sh{margin:18px 0 0 8px;padding:12px 24px;font-size:18px;border-radius:10px;border:2px solid var(--accent);background:transparent;color:var(--fg)}
 #rk{margin-top:16px;font-size:14px;color:var(--muted);max-width:340px;width:100%}
+#coins{display:none!important}
 #rk input{padding:6px 10px;border-radius:8px;border:2px solid var(--muted);background:transparent;color:var(--fg);font:inherit;width:100%;margin:6px 0}
-#shop{position:fixed;inset:0;background:var(--panel);display:none;flex-direction:column;align-items:center;padding:16px;overflow:auto;z-index:5}
+#shop,#season{position:fixed;inset:0;background:var(--panel);display:none;flex-direction:column;align-items:center;padding:16px;overflow:auto;z-index:5}
+#season{z-index:6}
+#seasonTop{width:min(900px,100%);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+#seasonProgress{width:min(900px,100%);height:14px;border-radius:20px;background:#0008;overflow:hidden;margin:10px 0}
+#seasonFill{height:100%;width:0;background:linear-gradient(90deg,#ff7a2e,#ffd24a);transition:width .25s}
+#seasonGrid{width:min(900px,100%);display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin:12px 0}
+.seasonLevel{border:1px solid #718096;border-radius:10px;padding:10px;text-align:left;background:#102239}
+.seasonLevel.current{border:2px solid #ff7a2e}
+.seasonLevel.done{border-color:#43c58b}
+.seasonLevel b{display:block;color:#ffd24a;font-size:16px}
+.seasonLevel small{display:block;color:#b8c8d8;margin-top:5px}
+#seasonClose{padding:9px 22px;border:0;border-radius:8px;background:var(--accent);color:#1a0d02}
 #sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;width:min(900px,100%);margin:10px 0}
 .ci{border:2px solid var(--muted);border-radius:12px;padding:10px;text-align:left}
 .ci b{display:block;font-size:18px}
@@ -43,12 +56,71 @@ button{font:inherit;font-weight:700;cursor:pointer}
 @media (pointer:coarse){#tc{display:flex}#bw{bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}}
 .tb{width:56px;height:56px;border-radius:12px;border:2px solid #fffa;background:#0006;color:#fff;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none}
 .tb.on{background:var(--accent);color:#1a0d02}
+
+/* Turbo Pitch 3D – expansion UI */
+#featureButtons{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:760px;margin:10px auto}
+.featureBtn{padding:10px 15px;border:1px solid #6d8ca8;border-radius:10px;background:linear-gradient(135deg,#162d49,#102036);color:#eaf6ff;box-shadow:0 4px 14px #0005;transition:transform .15s,border-color .15s}
+.featureBtn:hover{transform:translateY(-2px);border-color:#ffd24a}
+.featurePanel{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;overflow:auto;padding:20px;background:radial-gradient(circle at 50% 0%,#254b78,#091321 70%);color:#f3f8ff}
+.featurePanel h2{font-size:clamp(28px,5vw,44px);margin:8px 0;color:#ffd24a;text-shadow:0 3px 16px #000}
+.panelIntro{max-width:650px;text-align:center;color:#c6d8e9}
+.panelGrid{width:min(980px,100%);display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.featureCard{padding:15px;border:1px solid #54718f;border-radius:15px;background:linear-gradient(145deg,#193451ee,#0c1a2bee);box-shadow:0 8px 22px #0005}
+.featureCard h3{margin:0 0 7px;color:#ffca58}.featureCard p{color:#c3d3e2;margin:5px 0}
+.panelClose{padding:11px 26px;border:0;border-radius:10px;background:linear-gradient(90deg,#ff7a2e,#ffd24a);color:#211306;font-weight:800;margin:10px}
+.colorChoices{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}.colorPick{width:37px;height:37px;border:3px solid #fff9;border-radius:50%;cursor:pointer;box-shadow:0 3px 10px #0008}.colorPick.active{outline:3px solid #ffd24a;outline-offset:3px}
+#season{background:radial-gradient(circle at 50% -10%,#4b2c86,#101b38 48%,#07111f 100%)}
+#season h2{font-size:clamp(32px,6vw,52px);letter-spacing:4px;color:#ffe27a;text-shadow:0 0 18px #ff8a2e,0 5px 16px #000}
+#seasonHero{width:min(900px,100%);padding:17px;border-radius:18px;background:linear-gradient(110deg,#ff7a2e,#c34fff,#328cff);box-shadow:0 10px 35px #0008;margin:6px 0}
+#seasonHero strong{font-size:clamp(18px,3vw,26px)}#seasonHero span{display:block;color:#fff;margin-top:5px}
+#seasonProgress{height:20px;background:#020817;border:1px solid #ffffff55}#seasonFill{background:linear-gradient(90deg,#36e4d2,#ffd24a,#ff6eae);box-shadow:0 0 15px #ffd24a}
+.seasonLevel{background:linear-gradient(145deg,#193b60,#10172e);box-shadow:0 4px 12px #0005;transition:transform .15s,border-color .15s}
+.seasonLevel:hover{transform:translateY(-3px)}.seasonLevel.current{border:2px solid #ffd24a;box-shadow:0 0 18px #ffb52e66}.seasonLevel.done{background:linear-gradient(145deg,#174b48,#102b36)}
+#seasonGrid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+@media(max-width:600px){#featureButtons{max-width:100%}.featureBtn{font-size:13px;padding:9px 10px}.featurePanel{padding:12px}}
+
+/* Consistent exit controls + Season Pass cosmetic unlocks */
+.panelExit{position:sticky;top:0;z-index:20;align-self:flex-end;flex:0 0 auto;margin:0 0 4px;padding:9px 15px;border:1px solid #ffffff66;border-radius:10px;background:linear-gradient(90deg,#ff7845,#ffbd45);color:#241306;font-weight:900;box-shadow:0 5px 16px #0007}
+.seasonRewardColor{display:inline-block;width:17px;height:17px;border-radius:50%;vertical-align:middle;border:2px solid #fff9;margin-right:5px;box-shadow:0 0 9px #fff5}
+.colorPick.locked{opacity:.35;filter:grayscale(1);cursor:not-allowed;position:relative}
+.colorPick.locked:after{content:'🔒';position:absolute;inset:0;display:grid;place-items:center;font-size:13px;text-shadow:0 1px 3px #000}
+.seasonLevel .claimTag{display:inline-block;margin-top:6px;padding:3px 7px;border-radius:7px;background:#1f9e72;color:#fff;font-size:11px;font-weight:800}
+.garageCarPick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.garageCarPick button{padding:7px 10px;border:1px solid #7893ad;border-radius:8px;background:#102239;color:#fff}.garageCarPick button.active{border-color:#ffd24a;background:#65421e;color:#fff4d2}
+/* Five clear primary tabs and Rocket-League-inspired match selection */
+#ov{justify-content:flex-start;overflow-y:auto;gap:7px;padding:clamp(14px,3vh,28px) 18px 24px}
+#ov h1{margin-top:4px;text-shadow:0 5px 24px #0008;letter-spacing:1px}
+#ov>p{max-width:760px}
+.menuHint{margin:2px 0 8px!important;color:#d9e8f7!important;font-size:15px}
+#mainTabs{width:min(1120px,100%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:10px auto 4px}
+.mainTab{min-height:145px;border:1px solid #547da3;border-radius:17px;padding:15px 8px;background:linear-gradient(155deg,#1d4164,#0d1b30 78%);color:#f4f9ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 9px 24px #0006;transition:transform .16s,border-color .16s,box-shadow .16s}
+.mainTab:hover{transform:translateY(-4px);border-color:#ffd24a;box-shadow:0 12px 30px #0008,0 0 18px #ffb52e33}
+.mainTab.matchTab{background:linear-gradient(145deg,#ff8a32,#c84c20 55%,#7d2c1e);border:2px solid #ffd28b;color:#fff}
+.tabIcon{font-size:clamp(28px,4vw,42px);line-height:1.1}
+.mainTab strong{font-size:clamp(13px,1.55vw,19px);letter-spacing:1px}
+.mainTab small{font-size:clamp(10px,1.1vw,12px);color:#d5e4f2;line-height:1.25}
+.matchTab small{color:#fff1df}
+.legacyControls{display:none!important}
+#rk{width:min(560px,100%);max-width:560px;margin:8px auto 0}
+#rk #lb{max-height:14vh}
+.difficultyBox{width:min(780px,100%);padding:14px;border:1px solid #6686a8;border-radius:14px;background:#0a1a2bd9;text-align:center;margin:10px 0 6px}
+.difficultyBox h3{margin:0;color:#ffd24a}.difficultyBox p{margin:4px 0 8px;color:#bfd0e1}
+.matchModeGrid{width:min(980px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:12px 0}
+.matchModeCard{padding:18px;border:1px solid #55799a;border-radius:16px;background:linear-gradient(145deg,#1a3551,#0c192a);text-align:left;box-shadow:0 8px 20px #0005}
+.matchModeCard.rankedMode{border-color:#ffbf59;background:linear-gradient(145deg,#4b321f,#17263b)}
+.matchModeCard h3{font-size:22px;margin:4px 0;color:#ffe08a}.matchModeCard p{min-height:42px;color:#cad9e8;margin:4px 0 12px}
+.modeEmoji{font-size:28px}.modeAction{width:100%;padding:11px 12px;border:0;border-radius:9px;background:linear-gradient(90deg,#ff7a2e,#ffd24a);color:#211306;font-size:15px}
+.matchFootnote{font-size:13px;color:#b8cce0!important;margin:4px 0 8px!important}
+#matchPanel{z-index:12}
+@media(max-width:760px){#mainTabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mainTab{min-height:112px}.mainTab:last-child{grid-column:span 2}.matchModeGrid{grid-template-columns:1fr}.matchModeCard p{min-height:0}#ov{padding:12px 12px 22px}}
+@media(max-width:390px){#mainTabs{gap:7px}.mainTab{padding:10px 5px;min-height:100px}.mainTab small{font-size:10px}}
+
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud"><div id="sc"><b id="s0">0</b> – <b id="s1">0</b></div><div id="tm">3:00</div></div>
 <div id="msg"></div>
+<div id="netNotice" role="status" aria-live="polite"></div>
 <div id="bw">Turbo<div id="bb"><div id="bf"></div></div></div>
 <div id="tc">
 <button class="tb" data-k="l">◀</button><button class="tb" data-k="r">▶</button><button class="tb" data-k="u">Gas</button><button class="tb" data-k="d">Back</button><button class="tb" data-k="q">Rull ◀</button><button class="tb" data-k="e">Rull ▶</button><button class="tb" data-k="j">Hopp</button><button class="tb" data-k="b">Turbo</button>
@@ -56,14 +128,47 @@ button{font:inherit;font-weight:700;cursor:pointer}
 <div id="ov">
 <h1 id="t">Turbo Pitch 3D</h1>
 <p id="s">Bilfotboll i en arena. Kör in bollen i det orange målet. Matchen är 3 minuter, oavgjort ger förlängning.</p>
-<p>Styr: WASD eller piltangenter. Hopp: mellanslag. Andra hoppet i luften: håll en riktning för att göra en dodge. I luften lutar W/S nosen, A/D girar och Q/E rullar bilen (air roll). Shift ger turbo i nosens riktning, så du kan flyga. Byt kamera: C. Träna luftspel: T slänger upp bollen framför dig och fyller turbon.</p>
-<div><button class="df" data-l="e">Lätt</button><button class="df on" data-l="m">Medel</button><button class="df" data-l="h">Svår</button></div>
-<div style="margin-top:10px;color:var(--muted)">Grafik: <button class="gq" data-q="0">Hög</button><button class="gq" data-q="1">Medel</button><button class="gq" data-q="2">Låg</button></div>
-<div><button id="go">Starta match</button><button id="fp">Fri träning</button><button id="rg">Kö: rankad match</button><button id="cg">Kö: vanlig match</button><button id="sh">Shop</button></div>
+<p class="menuHint">3D-bilfotboll • 3-minutersmatcher • Ranker • Bilar att låsa upp</p>
+<p class="menuHint">Välj en flik för att spela, anpassa din bil eller följa din utveckling.</p>
+<div id="mainTabs" aria-label="Huvudmeny">
+  <button class="mainTab matchTab" id="matchTab"><span class="tabIcon">⚽</span><strong>MATCH</strong><small>Rankat • Vanligt • Träning</small></button>
+  <button class="mainTab" id="garageTab"><span class="tabIcon">🚗</span><strong>GARAGE</strong><small>Bilar • Arenor • Effekter</small></button>
+  <button class="mainTab" id="seasonTab"><span class="tabIcon">⚡</span><strong>SEASON PASS</strong><small>75 nivåer • Belöningar</small></button>
+  <button class="mainTab" id="tournamentTab"><span class="tabIcon">🏆</span><strong>TURNERINGAR</strong><small>Spela om cupen</small></button>
+  <button class="mainTab" id="profileTab"><span class="tabIcon">📊</span><strong>PROFIL</strong><small>Statistik • Rank • Resultat</small></button>
+</div>
+<div style="margin:8px 0;color:var(--muted)">Grafik: <button class="gq" data-q="0">Hög</button><button class="gq" data-q="1">Medel</button><button class="gq" data-q="2">Låg</button></div>
+<div class="legacyControls" aria-hidden="true"><button id="go">Starta match</button><button id="fp">Fri träning</button><button id="rg">Kö: rankad match</button><button id="cg">Kö: vanlig match</button><button id="sh">Shop</button><button id="seasonOpen" class="df2">Season Pass – 75 nivåer</button></div>
 <div id="qs" role="status" style="margin-top:8px;max-width:340px"></div>
-<div id="rk"><div id="coins" style="font-weight:700;color:#ffd24a"></div><div id="me"></div><input id="nm" maxlength="14" placeholder="Ditt namn (kan inte ändras)" aria-label="Ditt namn"><button id="nl" class="df2">Lås namn</button><div id="ls">Laddar topplista…</div><ol id="lb"></ol></div>
+<div id="rk"><div id="coins" aria-hidden="true"></div><div id="me"></div><input id="nm" maxlength="14" placeholder="Välj spelarnamn (låses på enheten)" aria-label="Ditt namn"><button id="nl" class="df2">Lås namn</button><div id="ls">Laddar topplista…</div><ol id="lb"></ol></div>
+</div>
+<div class="featurePanel" id="matchPanel">
+  <h2>⚽ VÄLJ MATCH</h2>
+  <p class="panelIntro">Välj spelläge och svårighetsgrad. Inspirerat av Rocket League – med Turbo Pitch 3D:s egna spellägen.</p>
+  <div class="difficultyBox"><h3>AI-SVÅRIGHETSGRAD</h3><p>Gäller matcher mot datorn och turneringar.</p><div id="difficultyChoices"><button class="df" data-l="e">Lätt</button><button class="df on" data-l="m">Medel</button><button class="df" data-l="h">Svår</button></div></div>
+  <div class="matchModeGrid">
+    <div class="matchModeCard rankedMode"><div class="modeEmoji">🏅</div><h3>Rankad match</h3><p>Sök efter en motståndare. Rankpoäng gäller när online-servern är ansluten.</p><button class="modeAction" id="matchRankedQueue">Sök rankad match</button></div>
+    <div class="matchModeCard"><div class="modeEmoji">⚽</div><h3>Vanlig match</h3><p>Sök en vanlig match utan rankpoäng.</p><button class="modeAction" id="matchCasualQueue">Sök vanlig match</button></div>
+    <div class="matchModeCard"><div class="modeEmoji">🤖</div><h3>Match mot AI</h3><p>Starta direkt mot datorn med vald svårighetsgrad.</p><button class="modeAction" id="matchAiStart">Starta match</button></div>
+    <div class="matchModeCard"><div class="modeEmoji">🎯</div><h3>Fri träning</h3><p>Öva körning, hopp, turbo och bollkontroll utan matchresultat.</p><button class="modeAction" id="matchTraining">Börja träna</button></div>
+  </div>
+  <p class="matchFootnote">Lås bara ditt spelarnamn – inget konto eller lösenord behövs. Om online-servern saknas startar en AI-match i stället.</p>
+  <button class="panelClose" data-close="matchPanel">Tillbaka</button>
 </div>
 <div id="shop"><h2>Shop</h2><div id="sc2" style="font-weight:700;color:#ffd24a"></div><p style="color:var(--muted);max-width:60ch;text-align:center">Mynt får du för matcher: +150 för vinst och −75 för förlust (fri träning ger inga mynt). Bilarna är dyra.</p><div id="sl"></div><button id="shx">Stäng</button></div>
+<div id="season"><h2>SEASON PASS</h2><p style="color:var(--muted);max-width:60ch;text-align:center">⚡ Match = 100 XP • Vinst = +50 XP • Varje mål = +10 XP. Lås upp mynt och exklusiva bilar på vägen till nivå 75!</p><div id="seasonHero"><strong>⚡ TURBO PASS – SÄSONG 1</strong><span>Spela matcher, samla XP och lås upp exklusiva bilar och mynt. Varje nivå tar dig närmare nästa stora belöning!</span></div><div id="seasonTop"><b id="seasonLevelText">Nivå 1 / 75</b><b id="seasonXpText">0 / 500 XP</b></div><div id="seasonProgress"><div id="seasonFill"></div></div><div id="seasonGrid"></div><button id="seasonClose">Stäng</button></div>
+<div class="featurePanel" id="garagePanel"><h2>🚗 GARAGE 2.0</h2><p class="panelIntro">Bygg en bil som sticker ut. Dina val sparas på den här enheten.</p><div class="panelGrid">
+<div class="featureCard"><h3>Karossfärg</h3><div id="paintChoices" class="colorChoices"></div><p>Välj lack till din bil. Färger med 🔒 låses upp via Season Pass.</p></div>
+<div class="featureCard"><h3>Fälgar</h3><div id="wheelChoices" class="colorChoices"></div><p>Ge hjulen en egen stil.</p></div>
+<div class="featureCard"><h3>Neon under bilen</h3><div id="glowChoices" class="colorChoices"></div><p>Välj färg på bilens ljus.</p></div>
+<div class="featureCard"><h3>Din bil</h3><p id="garageSummary">Vald bil: Bolt</p><div id="garageCarChoices" class="garageCarPick"></div><button class="featureBtn" id="openShopFromGarage">Öppna bilbutiken</button></div>
+<div class="featureCard"><h3>🌎 Arenor</h3><p>Välj Classic, Neon City, Desert Rush, Snow Park eller Sunset Bowl.</p><button class="featureBtn" id="garageArenas">Välj arena</button></div>
+<div class="featureCard"><h3>✨ Måleffekter</h3><p>Välj vilken effekt som visas när du gör mål.</p><button class="featureBtn" id="garageEffects">Välj måleffekt</button></div>
+</div><button class="panelClose" data-close="garagePanel">Spara & stäng</button></div>
+<div class="featurePanel" id="arenaPanel"><h2>🌎 VÄLJ ARENA</h2><p class="panelIntro">Byt färgtema och känsla på spelplanen. Valet sparas automatiskt.</p><div class="panelGrid" id="arenaChoices"></div><button class="panelClose" data-close="arenaPanel">Klart</button></div>
+<div class="featurePanel" id="tournamentPanel"><h2>🏆 TURBO CUP</h2><p class="panelIntro">Vinn tre matcher i rad för att bli mästare! Förlora en match så är turneringen över. Turneringen spelas mot AI.</p><div class="featureCard" style="width:min(520px,100%);text-align:center"><h3 id="cupRound">8 LAG • KVARTSFINAL</h3><p id="cupStatus">Tre segrar krävs för att vinna cupen.</p><div id="cupBracket" class="panelGrid"></div><button class="panelClose" id="cupStart">Starta turnering</button></div><button class="panelClose" data-close="tournamentPanel">Stäng</button></div>
+<div class="featurePanel" id="statsPanel"><h2>📊 SPELARPROFIL</h2><p class="panelIntro">Din karriär i Turbo Pitch 3D – statistiken sparas på den här enheten.</p><div class="panelGrid" id="statsGrid"></div><div class="featureCard" style="width:min(600px,100%)"><h3>Spelaridentitet</h3><p id="profileName">Spelare</p><p id="profileRank">Rank: Brons</p><p id="profileCar">Favoritbil: Bolt</p></div><button class="panelClose" data-close="statsPanel">Stäng</button></div>
+<div class="featurePanel" id="effectsPanel"><h2>✨ MÅLEFFEKTER</h2><p class="panelIntro">Välj hur det ska se ut när du gör mål. Effekten används direkt i nästa mål.</p><div class="panelGrid" id="effectChoices"></div><button class="panelClose" data-close="effectsPanel">Klart</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const FL=50,FW=32,GW=9,GHt=7,GD=8,CEIL=30,BR=1.6;
@@ -82,11 +187,11 @@ document.querySelectorAll('.tb').forEach(b=>{
 });
 
 // ---------- scene ----------
-const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:(()=>{try{const v=localStorage.getItem('tpq');return v==='0'||v==='1'}catch(e){return false}})(),powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance',precision:'high'});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.physicallyCorrectLights=true;
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x0a1220);
 scene.fog=new THREE.Fog(0x0a1220,90,220);
@@ -102,11 +207,12 @@ var envTex=null;const pm=new THREE.PMREMGenerator(renderer);
   [[30,40,20],[-30,40,-20],[30,40,-20],[-30,40,20]].forEach(p=>{const m=new THREE.Mesh(new THREE.BoxGeometry(14,1,8),lm);m.position.set(p[0],p[1],p[2]);m.lookAt(0,0,0);es.add(m)});
   scene.environment=envTex=pm.fromScene(es,.02).texture;
 }
-const cam=new THREE.PerspectiveCamera(70,1,.1,400);
+const cam=new THREE.PerspectiveCamera(67,1,.1,400);
 function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
-scene.add(new THREE.HemisphereLight(0xbfd8ff,0x14301f,.5));
-const sun=new THREE.DirectionalLight(0xffffff,.9);
+scene.add(new THREE.HemisphereLight(0xc9e2ff,0x172b22,.72));
+const fillLight=new THREE.DirectionalLight(0x9ecbff,.32);fillLight.position.set(-35,24,-28);scene.add(fillLight);
+const sun=new THREE.DirectionalLight(0xffffff,1.15);
 sun.position.set(30,70,20);sun.castShadow=true;
 const SM=matchMedia('(pointer:coarse)').matches?1024:2048;sun.shadow.mapSize.set(SM,SM);
 Object.assign(sun.shadow.camera,{left:-70,right:70,top:45,bottom:-45,near:10,far:160});
@@ -236,7 +342,7 @@ const CARS=[
  {id:'apex',name:'Apex',price:1000000,col:0xfacc15,body:BODY.muscle,cab:CABS.c,wing:1,w:1.9}];
 function makeCar2(col,def){
   const g=new THREE.Group();
-  const paint=new THREE.MeshPhysicalMaterial({color:col,metalness:.7,roughness:.3,clearcoat:1,clearcoatRoughness:.04});
+  const paint=new THREE.MeshPhysicalMaterial({color:col,metalness:.78,roughness:.24,clearcoat:1,clearcoatRoughness:.025});
   const glassM=new THREE.MeshPhysicalMaterial({color:0x0a1016,metalness:.95,roughness:.06,clearcoat:1});
   const dark=new THREE.MeshStandardMaterial({color:0x0d1117,roughness:.55,metalness:.3});
   const tire=new THREE.MeshStandardMaterial({color:0x08090b,roughness:.95});
@@ -246,10 +352,14 @@ function makeCar2(col,def){
   if(D.wing){const wing=new THREE.Mesh(new THREE.BoxGeometry(.7,.08,2.2),paint);wing.position.set(-2.05,1.5,0);wing.castShadow=true;g.add(wing)}
   if(D.wing)[.7,-.7].forEach(z=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.15,.5,.1),dark);p.position.set(-1.95,1.2,z);g.add(p)});
   const skirt=new THREE.Mesh(new THREE.BoxGeometry(3,.12,2.3),dark);skirt.position.set(0,.34,0);g.add(skirt);
+  const grille=new THREE.Mesh(new THREE.BoxGeometry(.08,.22,.78),new THREE.MeshStandardMaterial({color:0x101820,metalness:.35,roughness:.5}));grille.position.set(2.12,.62,0);g.add(grille);
+  const mirrorMat=new THREE.MeshStandardMaterial({color:0x151d27,metalness:.65,roughness:.25});
+  [-1,1].forEach(side=>{const stem=new THREE.Mesh(new THREE.BoxGeometry(.22,.08,.08),mirrorMat);stem.position.set(.65,1.15,side*.88);g.add(stem);const cap=new THREE.Mesh(new THREE.BoxGeometry(.2,.13,.18),paint);cap.position.set(.73,1.2,side*.94);g.add(cap)});
+  const glassLine=new THREE.Mesh(new THREE.BoxGeometry(.9,.035,.025),new THREE.MeshBasicMaterial({color:0x9ddcff,transparent:true,opacity:.65}));glassLine.position.set(-.05,1.62,0);g.add(glassLine);
   [[1.35,1],[1.35,-1],[-1.3,1],[-1.3,-1]].forEach(p=>{
     const w=new THREE.Group();
-    const t=new THREE.Mesh(new THREE.CylinderGeometry(.58,.58,.5,28),tire);t.castShadow=true;
-    const r=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.52,20),rim);
+    const t=new THREE.Mesh(new THREE.CylinderGeometry(.58,.58,.5,40),tire);t.castShadow=true;
+    const r=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.52,32),rim);
     const cap=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.54,10),dark);
     w.add(t,r,cap);w.rotation.x=Math.PI/2;w.position.set(p[0],.58,p[1]*1.05);g.add(w);
   });
@@ -276,28 +386,79 @@ function kickoff(){
   ball={x:0,y:BR,z:0,vx:0,vy:0,vz:0};
 }
 function start(){
-  ranked=false;free=false;carMesh[1].visible=true;score=[0,0];time=180;overtime=false;pads.forEach(p=>{p.on=true;p.m.visible=true});
+  $('matchPanel').style.display='none';ranked=false;free=false;carMesh[1].visible=true;score=[0,0];time=180;overtime=false;pads.forEach(p=>{p.on=true;p.m.visible=true});
   kickoff();state='count';msgT=3;$('ov').style.display='none';$('msg').textContent='';hudScore();
 }
-let free=false,ranked=false,pts=0,wins=0,losses=0,pname='',dbRef=null,coins=0,owned=['bolt'],sel='bolt';
-try{const sv=JSON.parse(localStorage.getItem('tp3d')||'{}');pts=sv.pts||0;wins=sv.wins||0;losses=sv.losses||0;pname=sv.name||'';coins=sv.coins||0;owned=sv.own||['bolt'];sel=sv.sel||'bolt'}catch(e){}
+let free=false,ranked=false,pts=0,wins=0,losses=0,pname='',dbRef=null,coins=0,owned=['bolt'],sel='bolt',seasonXP=0,seasonLevel=1;
+let garagePaint='#2c8cff',garageWheel='#dfe6ee',garageGlow='#2c8cff',arenaTheme='classic',goalEffect='confetti',seasonColors=[];
+let totalMatches=0,totalGoals=0,bestStreak=0,currentStreak=0,tournamentActive=false,tournamentRound=0,tournamentWins=0;
+try{const sv=JSON.parse(localStorage.getItem('tp3d')||'{}');pts=sv.pts||0;wins=sv.wins||0;losses=sv.losses||0;pname=sv.name||'';coins=sv.coins||0;owned=sv.own||['bolt'];sel=sv.sel||'bolt';seasonXP=sv.seasonXP||0;seasonLevel=Number.isFinite(sv.seasonLevel)?sv.seasonLevel:0;garagePaint=sv.garagePaint||'#2c8cff';garageWheel=sv.garageWheel||'#dfe6ee';garageGlow=sv.garageGlow||'#2c8cff';arenaTheme=sv.arenaTheme||'classic';goalEffect=sv.goalEffect||'confetti';seasonColors=Array.isArray(sv.seasonColors)?sv.seasonColors:[];totalMatches=sv.totalMatches||0;totalGoals=sv.totalGoals||0;bestStreak=sv.bestStreak||0;currentStreak=sv.currentStreak||0}catch(e){}
 const TIERS=['Brons','Silver','Guld','Platina','Diamant','Grand Champion','SSL'];
 const TCOL=['#cd7f32','#c0c8d0','#ffd24a','#6fe3d6','#5aa8ff','#ff5f6d','#b388ff'];
 const rankName=p=>TIERS[Math.max(0,Math.min(6,Math.floor(p/100)))];
-function showMe(){const t=Math.max(0,Math.min(6,Math.floor(pts/100))),n=t<6?' – '+((t+1)*100-pts)+' till '+TIERS[t+1]:'';$('me').textContent='Rank: '+TIERS[t]+' ('+pts+' poäng, '+wins+' vinster, '+losses+' förluster)'+n;$('me').style.color=TCOL[t];$('coins').textContent='Mynt: '+coins}
+function showMe(){const t=Math.max(0,Math.min(6,Math.floor(pts/100))),n=t<6?' – '+((t+1)*100-pts)+' till '+TIERS[t+1]:'';$('me').textContent='Rank: '+TIERS[t]+' ('+pts+' poäng, '+wins+' vinster, '+losses+' förluster)'+n;$('me').style.color=TCOL[t];$('coins').textContent=''}
 function saveRank(){
-  try{localStorage.setItem('tp3d',JSON.stringify({pts,wins,losses,name:pname,coins,own:owned,sel}))}catch(e){}
+  try{localStorage.setItem('tp3d',JSON.stringify({pts,wins,losses,name:pname,coins,own:owned,sel,seasonXP,seasonLevel,garagePaint,garageWheel,garageGlow,arenaTheme,goalEffect,seasonColors,totalMatches,totalGoals,bestStreak,currentStreak}))}catch(e){}
   if(dbRef)dbRef.set({name:pname||'Spelare',points:pts,wins,losses}).catch(()=>{});
   showMe();
 }
 function applyRank(w){const old=pts;pts=pts+(w?7:-25);if(w)wins++;else losses++;ranked=false;saveRank();const d=pts-old;return ' Rankad match: '+(d>=0?'+':'')+d+' poäng, du är nu '+rankName(pts)+' ('+pts+').'}
+const SEASON_CARS={10:'viper',25:'nimbus',40:'phantom',55:'falcon',70:'apex'};
+const SEASON_COLORS={5:'#ff4fd8',15:'#35e6ff',20:'#a3ff4f',30:'#ffcf33',35:'#9b6bff',45:'#ff654f',50:'#f5f5f5',60:'#19d3a2',65:'#ff8a00',75:'#ffffff'};
+// Existing saves receive any cosmetic colors for Season Pass levels they already reached.
+Object.entries(SEASON_COLORS).forEach(([level,color])=>{if(Number(level)<=seasonLevel&&!seasonColors.includes(color))seasonColors.push(color)});
+function seasonReward(level){
+  const color=SEASON_COLORS[level];
+  if(color){if(!seasonColors.includes(color))seasonColors.push(color);return 'Säsongsfärg upplåst: '+color.toUpperCase()}
+  const carId=SEASON_CARS[level];
+  if(carId&&!owned.includes(carId)){
+    owned.push(carId);
+    const car=CARS.find(c=>c.id===carId);
+    return 'Bil upplåst: '+(car?car.name:carId);
+  }
+  const reward=level%5===0?500:100;
+  coins+=reward;
+  return '+'+reward+' mynt';
+}
+function addSeasonXP(amount){
+  if(free||!Number.isFinite(amount)||amount<=0)return;
+  const old=seasonLevel;
+  seasonXP=Math.min(75*500,seasonXP+Math.floor(amount));
+  seasonLevel=Math.min(75,Math.floor(seasonXP/500)+1);
+  const rewards=[];
+  for(let level=old+1;level<=seasonLevel;level++)rewards.push('Nivå '+level+': '+seasonReward(level));
+  saveRank();
+  $('s').textContent+=' Season Pass: +'+amount+' XP.'+(rewards.length?' '+rewards.join(' · '):'');
+  renderSeason();
+}
+function seasonRewardText(level){
+  if(SEASON_COLORS[level])return '🎨 Exklusiv säsongsfärg: '+SEASON_COLORS[level].toUpperCase();
+  if(SEASON_CARS[level]){const car=CARS.find(c=>c.id===SEASON_CARS[level]);return 'Bil: '+(car?car.name:SEASON_CARS[level])}
+  return level%5===0?'+500 mynt':'+100 mynt';
+}
+function renderSeason(){
+  const level=Math.min(75,Math.floor(seasonXP/500)+1),within=level>=75?500:seasonXP%500;
+  $('seasonLevelText').textContent='Nivå '+level+' / 75';
+  $('seasonXpText').textContent=level>=75?'MAX NIVÅ':within+' / 500 XP';
+  $('seasonFill').style.width=(level>=75?100:(within/500*100))+'%';
+  const grid=$('seasonGrid');if(!grid)return;grid.textContent='';
+  for(let i=1;i<=75;i++){
+    const card=document.createElement('div');card.className='seasonLevel'+(i===level?' current':'')+(i<level||level===75?' done':'');
+    const title=document.createElement('b');title.textContent=(i%10===0?'⭐ ':'⚡ ')+'NIVÅ '+i;
+    const reward=document.createElement('small');reward.textContent=seasonRewardText(i);
+    const status=document.createElement('small');status.textContent=i<level||level===75?'UPPLÅST':i===level?'PÅGÅR':'LÅST';
+    card.append(title,reward,status);if(i<level||level===75){const tag=document.createElement('span');tag.className='claimTag';tag.textContent='✓ AUTOMATISKT UPPLÅST';card.appendChild(tag)}grid.appendChild(card);
+  }
+}
+$('seasonOpen').onclick=()=>{renderSeason();$('season').style.display='flex'};
+$('seasonClose').onclick=()=>{$('season').style.display='none'};
 let aiSkill=.9;
 document.querySelectorAll('.df').forEach(b=>b.onclick=()=>{aiLv=b.dataset.l;document.querySelectorAll('.df').forEach(x=>x.classList.toggle('on',x===b))});
 let AC,eng,engG;
 function initAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();eng=AC.createOscillator();eng.type='sawtooth';engG=AC.createGain();engG.gain.value=0;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=600;eng.connect(f);f.connect(engG);engG.connect(AC.destination);eng.start()}catch(e){AC=null}}
 function beep(f,d,type,v){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.value=f;g.gain.value=v||.1;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
 $('go').onclick=()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();start()};
-function startFree(){free=true;carMesh[1].visible=false;score=[0,0];time=1e9;overtime=false;pads.forEach(p=>{p.on=true;p.m.visible=true});kickoff();state='play';$('ov').style.display='none';$('msg').textContent='';hudScore()}
+function startFree(){$('matchPanel').style.display='none';free=true;carMesh[1].visible=false;score=[0,0];time=1e9;overtime=false;pads.forEach(p=>{p.on=true;p.m.visible=true});kickoff();state='play';$('ov').style.display='none';$('msg').textContent='';hudScore()}
 $('fp').onclick=()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();startFree()};
 $('rg').onclick=()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();joinQueue('r')};
 $('cg').onclick=()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();joinQueue('c')};
@@ -316,26 +477,40 @@ function leaveNet(){
   if(net.lobby)net.lobby.presence({q:null,m:null,vs:null}).catch(()=>{});$('cg').textContent='Kö: vanlig match';
   $('rg').textContent='Kö: rankad match';
 }
+function startQueueFallback(mode){
+  // Without a reachable matchmaking service, never pretend a human opponent was found.
+  // Keep the game playable by starting a local AI match instead.
+  net.inQ=false;net.pairing=false;online=false;ranked=false;free=false;
+  if(net.unQ){net.unQ();net.unQ=null}
+  if(net.unN){net.unN();net.unN=null}
+  $('qs').textContent='';
+  aiLv=aiLv||'m';
+  start();
+  $('t').textContent=mode==='r'?'Turbo Pitch 3D • Rankträning mot AI':'Turbo Pitch 3D • Vanlig AI-match';
+  $('s').textContent='Ingen online-matchningstjänst är ansluten just nu. Du spelar därför mot AI. Inga online-rankpoäng delas ut.';
+  $('netNotice').textContent='ONLINE-SERVER SAKNAS • AI-MATCH STARTAR';$('netNotice').style.display='block';
+  clearTimeout(window.tpNetNoticeTimer);window.tpNetNoticeTimer=setTimeout(()=>$('netNotice').style.display='none',4500);
+}
 async function joinQueue(mode){
-  if(mode==='r'&&!nameLocked&&!(net.inQ||net.room)){$('qs').textContent='Skriv ett namn och tryck Lås namn innan du kan spela ranked. Namnet kan inte ändras efteråt.';return}
+  if(!nameLocked&&!(net.inQ||net.room)){$('qs').textContent='Skriv ett spelarnamn och tryck Lås namn innan du söker match. Du behöver inget konto.';return}
   if(net.inQ||net.room){leaveNet();$('qs').textContent='';return}
   let room=null;try{room=await claude.use('room')}catch(e){}
-  if(!room){$('qs').textContent='Online-matchning kräver att sidan öppnas via en delad länk där du är inloggad.';return}
+  if(!room){startQueueFallback(mode);return}
   net.lobby=room;net.inQ=true;net.mode=mode;(mode==='r'?$('rg'):$('cg')).textContent='Avbryt kö';
   $('qs').textContent='Söker motståndare… En annan spelare måste stå i kö samtidigt.';
-  try{await room.presence({q:Date.now(),md:mode,m:null,vs:null})}catch(e){leaveNet();$('qs').textContent='Kunde inte gå med i kön.';return}
+  try{await room.presence({q:Date.now(),md:mode,m:null,vs:null,name:pname})}catch(e){leaveNet();$('qs').textContent='Kunde inte gå med i kön.';return}
   net.unQ=room.onPeers(ch=>tryPair(ch.peers));tryPair(room.peers());
 }
 function tryPair(peers){
   if(!net.inQ||net.pairing)return;
   const me=peers.find(p=>p.isMe);if(!me)return;
   const inv=peers.find(p=>!p.isMe&&p.presence&&p.presence.vs&&p.presence.vs.indexOf(me.peer)>=0);
-  if(inv){net.lobby.presence({q:null,m:inv.presence.m,vs:inv.presence.vs}).catch(()=>{});enter(inv.presence.m,false);return}
+  if(inv){net.lobby.presence({q:null,m:inv.presence.m,vs:inv.presence.vs,name:pname}).catch(()=>{});enter(inv.presence.m,false);return}
   const q=peers.filter(p=>p.presence&&p.presence.q&&p.presence.md===net.mode).sort((a,b)=>a.presence.q-b.presence.q||(a.peer<b.peer?-1:1));
   const i=q.findIndex(p=>p.isMe);if(i<0)return;
   const e=i-i%2,a=q[e],b=q[e+1];if(!b||i!==e)return;
   const name='m'+hs(a.peer+'|'+b.peer);
-  net.lobby.presence({q:null,m:name,vs:[a.peer,b.peer]}).catch(()=>{});
+  net.lobby.presence({q:null,m:name,vs:[a.peer,b.peer],name:pname}).catch(()=>{});
   enter(name,true);
 }
 async function enter(name,host){
@@ -401,12 +576,13 @@ function guestUpdate(dt){
 $('nm').value=pname;
 let nameLocked=!!pname;
 function lockUI(){$('nm').disabled=nameLocked;$('nm').value=pname;$('nl').style.display=nameLocked?'none':''}
-$('nl').onclick=()=>{const v=$('nm').value.trim().slice(0,14);if(v.length<2){$('qs').textContent='Namnet måste vara minst 2 tecken.';return}pname=v;nameLocked=true;saveRank();lockUI();$('qs').textContent='Namnet är nu låst: '+pname};
+$('nl').onclick=()=>{const v=$('nm').value.trim().slice(0,14);if(v.length<2){$('qs').textContent='Namnet måste vara minst 2 tecken.';return}pname=v;nameLocked=true;saveRank();lockUI();$('qs').textContent='Spelarnamnet är låst: '+pname+' – redo att söka match!'};
 function coinRes(w){if(free)return '';const old=coins;coins=Math.max(0,coins+(w?150:-75));saveRank();return ' Mynt: '+(w?'+150':'−75')+' (du har '+coins+').'}
 function buildPlayerCar(){
   const d=CARS.find(c=>c.id===sel)||CARS[0];
   if(carMesh[0])scene.remove(carMesh[0]);
-  carMesh[0]=makeCar2(d.col,d);
+  carMesh[0]=makeCar2(new THREE.Color(garagePaint).getHex(),d);
+  carMesh[0].traverse(o=>{if(!o.isMesh||!o.material)return;const m=o.material;if(m.color&&m.metalness===1&&m.roughness===.2)m.color.set(garageWheel);if(m.map===glowTex&&m.color)m.color.set(garageGlow)});
 }
 function renderShop(){
   const l=$('sl');l.textContent='';$('sc2').textContent='Mynt: '+coins;
@@ -415,7 +591,7 @@ function renderShop(){
     const sw=document.createElement('span');sw.className='sw';sw.style.background='#'+d.col.toString(16).padStart(6,'0');
     const b=document.createElement('b');b.appendChild(sw);b.appendChild(document.createTextNode(d.name));
     const p=document.createElement('div'),has=owned.indexOf(d.id)>=0;
-    p.textContent=has?'Ägd':d.price.toLocaleString('sv-SE')+' mynt';
+    p.textContent=has?(Object.values(SEASON_CARS).includes(d.id)?'Ägd • Season Pass-belöning':'Ägd'):d.price.toLocaleString('sv-SE')+' mynt';
     const bt=document.createElement('button');
     if(has){bt.textContent=sel===d.id?'Vald':'Välj';bt.disabled=sel===d.id;bt.onclick=()=>{sel=d.id;saveRank();buildPlayerCar();renderShop()}}
     else{bt.textContent='Köp';bt.disabled=coins<d.price;bt.onclick=()=>{if(coins>=d.price){coins-=d.price;owned.push(d.id);sel=d.id;saveRank();buildPlayerCar();renderShop()}}}
@@ -429,20 +605,8 @@ function renderLb(snap){
   snap.docs.forEach(d=>{const v=d.data()||{};const li=document.createElement('li');li.textContent=String(v.name||'Spelare').slice(0,14)+' – '+rankName(+v.points||0)+' ('+(+v.points||0)+')';ol.appendChild(li)});
   $('ls').textContent=snap.docs.length?'Topplista':'Ingen på topplistan än. Spela en rankad match!';
 }
-(async()=>{
-  const to=setTimeout(()=>{$('ls').textContent='Online-rank kunde inte nås. Din rank sparas på den här enheten.'},10000);
-  try{
-    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
-    if(!db||!user){clearTimeout(to);$('ls').textContent='Online-rank kräver att du är inloggad. Din rank sparas på den här enheten.';return}
-    const id=await user.id();
-    if(!id){clearTimeout(to);$('ls').textContent='Online-rank är inte tillgänglig för dig. Din rank sparas på den här enheten.';return}
-    dbRef=db.collection('players').doc(String(id));
-    db.collection('players').orderBy('points','desc').limit(10).onSnapshot(s=>{clearTimeout(to);renderLb(s)},()=>{clearTimeout(to);$('ls').textContent='Kunde inte läsa topplistan.'});
-    const mine=await dbRef.get();
-    if(mine.exists){const v=mine.data();if((+v.points||0)>pts){pts=+v.points||0;wins=+v.wins||0;losses=+v.losses||0}if(!pname&&v.name){pname=String(v.name).slice(0,14);nameLocked=true;lockUI()}}
-    showMe();
-  }catch(e){clearTimeout(to);$('ls').textContent='Online-rank kunde inte nås. Din rank sparas på den här enheten.'}
-})();
+$('ls').textContent='Din spelarrank och ditt namn sparas lokalt på den här enheten. Ingen inloggning behövs.';
+
 showMe();
 let _s0=-1,_s1=-1;function hudScore(){if(score[0]!==_s0){_s0=score[0];$('s0').textContent=_s0}if(score[1]!==_s1){_s1=score[1];$('s1').textContent=_s1}}
 
@@ -481,14 +645,16 @@ function drive(c,inp,dt){
   let fx=Math.cos(c.a),fz=Math.sin(c.a);
   let fwd=c.vx*fx+c.vz*fz,lat=-c.vx*fz+c.vz*fx;
   const dir=fwd<-1?-1:1;
-  c.a+=inp.steer*(ground?2.7*Math.min(1,sp/8)*dir:2)*dt;
+  c.a+=inp.steer*(ground?2.35*Math.min(1,sp/7)*dir:1.85)*dt;
   fx=Math.cos(c.a);fz=Math.sin(c.a);
   const boosting=inp.boost&&c.boost>0&&inp.thr>=0;
   c.bo=boosting;
   let acc=ground?inp.thr*26*c.skill:0,max=19*c.skill;
   if(boosting){acc=62;max=46;c.boost=Math.max(0,c.boost-34*dt)}
   fwd+=acc*dt;
-  if(ground&&inp.thr===0&&!boosting)fwd*=Math.exp(-1.1*dt);
+  if(ground&&inp.thr===0&&!boosting)fwd*=Math.exp(-.82*dt);
+  if(ground&&Math.abs(fwd)>1)fwd*=Math.exp(-.055*dt);
+  if(ground&&Math.abs(lat)>0.1)lat*=Math.exp(-9.5*dt);
   fwd=Math.max(fwd,-18);
   if(fwd>max)fwd=max+(fwd-max)*Math.exp(-4*dt);
   lat*=Math.exp(-(ground?7:.5)*dt);
@@ -564,16 +730,23 @@ function stepBall(dt){
 function goal(i){
   score[i]++;hudScore();state='goal';msgT=2.4;
   const gx=i===0?FL:-FL;
-  for(let k=0;k<140;k++)emit(gx,3,0,(Math.random()-.5)*30,Math.random()*25,(Math.random()-.5)*30,[0xffd24a,0xffffff,i===0?0x4db0ff:0xff7a2e][k%3],2,25);
+  const palettes={confetti:[0xffd24a,0xffffff,0x4db0ff,0xff7a2e],fire:[0xff3b1f,0xff8a00,0xffd000],ice:[0x8be9ff,0xffffff,0x4d8dff],galaxy:[0xc084fc,0xf0abfc,0x60a5fa]};const palette=palettes[goalEffect]||palettes.confetti;const count=goalEffect==='fire'?190:goalEffect==='ice'?110:160;for(let k=0;k<count;k++){const col=palette[k%palette.length],speed=goalEffect==='ice'?18:30;emit(gx,3,0,(Math.random()-.5)*speed,Math.random()*(goalEffect==='fire'?32:25),(Math.random()-.5)*speed,col,goalEffect==='galaxy'?3:2,goalEffect==='fire'?12:25)}
+  if(goalEffect==='galaxy'){for(let k=0;k<30;k++)emit(gx,6,0,(Math.random()-.5)*12,Math.random()*18,(Math.random()-.5)*12,0xffffff,3,4)}
   beep(330,.5,'sawtooth',.2);setTimeout(()=>beep(495,.7,'sawtooth',.2),200);
   $('msg').textContent=i===0?'MÅL!':'MÅL! AI gör mål';
 }
 function finish(){
   state='over';$('msg').textContent='';
   const w=score[0]>score[1];
+  if(!free&&(!online||net.role==='host')){totalMatches++;totalGoals+=score[0];if(!ranked){if(w)wins++;else losses++}if(w){currentStreak++;bestStreak=Math.max(bestStreak,currentStreak)}else currentStreak=0;}
   $('t').textContent=w?'Du vann!':'AI vann';
-  $('s').textContent='Slutresultat: Du '+score[0]+' – '+score[1]+' AI.'+(ranked?applyRank(w):'')+coinRes(w);
-  $('go').textContent='Spela igen';$('ov').style.display='flex';
+  let result='Slutresultat: Du '+score[0]+' – '+score[1]+' AI.'+(ranked?applyRank(w):'')+coinRes(w);
+  if(tournamentActive&&!online){
+    if(w){tournamentWins++;tournamentRound++;if(tournamentRound>=3){result+=' 🏆 DU VANN TURBO CUP!';tournamentActive=false;coins+=1000;result+=' +1000 cup-mynt!';}else{result+=' 🏆 Du går vidare till '+(tournamentRound===1?'Semifinal':'FINAL')+'!';$('go').textContent='Nästa turneringsmatch';$('go').onclick=()=>{beginTournamentMatch()};}}
+    else{result+=' Turneringen är över. Försök igen!';tournamentActive=false;$('go').textContent='Spela igen';$('go').onclick=()=>{start()};}
+  }else{$('go').textContent='Spela igen';$('go').onclick=()=>{start()}}
+  if(!free&&(!online||net.role==='host'))addSeasonXP(100+(w?50:0)+score[0]*10);
+  saveRank();$('s').textContent=result;$('ov').style.display='flex';
   if(net.role==='host'&&net.room)hostSend(1,true);
   if(net.role)setTimeout(leaveNet,1500);
 }
@@ -675,8 +848,82 @@ function loop(t){
   update(dt);sync(dt);renderer.render(scene,cam);
   requestAnimationFrame(loop);
 }
-buildPlayerCar();lockUI();showMe();const decor=[];scene.traverse(o=>{if(o.isMesh&&(Math.abs(o.position.x)>66||Math.abs(o.position.z)>40))decor.push(o)});
-setQ((()=>{try{const v=localStorage.getItem('tpq');return v===null?2:+v}catch(e){return 2}})());
+
+// ---------- Garage 2.0, arenas, tournaments, profile and goal effects ----------
+const paletteOptions=['#2c8cff','#ff7a2e','#22c55e','#e879f9','#facc15','#f8fafc','#111827','#ef4444','#06b6d4','#a3e635'];
+function makeColorPicks(id,key){
+  const root=$(id);root.textContent='';
+  const all=[...paletteOptions,...Object.values(SEASON_COLORS).filter(c=>!paletteOptions.includes(c))];
+  all.forEach(col=>{
+    const seasonal=Object.values(SEASON_COLORS).includes(col),unlocked=!seasonal||seasonColors.includes(col);
+    const b=document.createElement('button');b.className='colorPick'+(window[key]===col?' active':'')+(!unlocked?' locked':'');
+    b.style.background=col;b.title=seasonal?(unlocked?'Season Pass-färg upplåst':'Lås upp i Season Pass'):'Standardfärg';
+    b.setAttribute('aria-label',seasonal?(unlocked?'Season Pass-färg '+col:'Låst Season Pass-färg '+col):'Välj '+col);
+    b.disabled=!unlocked;
+    b.onclick=()=>{if(!unlocked)return;window[key]=col;saveRank();renderGarage();};root.appendChild(b);
+  });
+}
+function renderGarage(){
+  makeColorPicks('paintChoices','garagePaint');makeColorPicks('wheelChoices','garageWheel');makeColorPicks('glowChoices','garageGlow');
+  $('garageSummary').textContent='Vald bil: '+((CARS.find(c=>c.id===sel)||CARS[0]).name)+' • Lack '+garagePaint.toUpperCase();
+  const list=$('garageCarChoices');list.textContent='';
+  CARS.filter(c=>owned.includes(c.id)).forEach(c=>{const b=document.createElement('button');b.textContent=(sel===c.id?'✓ ':'')+c.name;b.className=sel===c.id?'active':'';b.onclick=()=>{sel=c.id;buildPlayerCar();saveRank();renderGarage()};list.appendChild(b)});
+}
+// Keep customization settings on window so the simple color-picker helper can update them.
+Object.defineProperty(window,'garagePaint',{get:()=>garagePaint,set:v=>{garagePaint=v;buildPlayerCar()}});
+Object.defineProperty(window,'garageWheel',{get:()=>garageWheel,set:v=>{garageWheel=v;buildPlayerCar()}});
+Object.defineProperty(window,'garageGlow',{get:()=>garageGlow,set:v=>{garageGlow=v;buildPlayerCar()}});
+const arenaData=[
+ {id:'classic',name:'🏟️ Classic Stadium',desc:'Den klassiska gröna arenan.',bg:0x0a1220,field:0xffffff},
+ {id:'neon',name:'🌃 Neon City',desc:'Nattstad med blå och lila känsla.',bg:0x100b2b,field:0x9b8cff},
+ {id:'desert',name:'🏜️ Desert Rush',desc:'Varm ökenarena i solnedgången.',bg:0x3a2116,field:0xd99a55},
+ {id:'snow',name:'❄️ Snow Park',desc:'Kall vinterarena med isig ton.',bg:0x172b43,field:0xb9e8ff},
+ {id:'sunset',name:'🌅 Sunset Bowl',desc:'Orange och rosa solnedgång.',bg:0x351b35,field:0xffa4a4}
+];
+function applyArena(){const a=arenaData.find(x=>x.id===arenaTheme)||arenaData[0];scene.background.setHex(a.bg);scene.fog.color.setHex(a.bg);ground.material.color.setHex(a.field);outer.material.color.setHex(a.bg);}
+function renderArenas(){const root=$('arenaChoices');root.textContent='';arenaData.forEach(a=>{const c=document.createElement('div');c.className='featureCard';c.innerHTML='<h3></h3><p></p><button class="featureBtn">Välj arena</button>';c.querySelector('h3').textContent=a.name;c.querySelector('p').textContent=a.desc;const b=c.querySelector('button');b.textContent=arenaTheme===a.id?'✓ Vald':'Välj arena';b.onclick=()=>{arenaTheme=a.id;applyArena();saveRank();renderArenas()};root.appendChild(c)})}
+const effectData=[{id:'confetti',name:'🎉 Confetti',desc:'Färgglada partiklar och klassisk målfest.'},{id:'fire',name:'🔥 Fire Burst',desc:'Ett varmt eldregn vid mål.'},{id:'ice',name:'❄️ Ice Blast',desc:'Blå och vita iskristallfärger.'},{id:'galaxy',name:'🌌 Galaxy',desc:'Lila stjärnglans och extra partiklar.'}];
+function renderEffects(){const root=$('effectChoices');root.textContent='';effectData.forEach(e=>{const c=document.createElement('div');c.className='featureCard';const h=document.createElement('h3');h.textContent=e.name;const p=document.createElement('p');p.textContent=e.desc;const b=document.createElement('button');b.className='featureBtn';b.textContent=goalEffect===e.id?'✓ Aktiv':'Använd';b.onclick=()=>{goalEffect=e.id;saveRank();renderEffects()};c.append(h,p,b);root.appendChild(c)})}
+function renderStats(){const data=[['Matcher',totalMatches],['Vinster',wins],['Förluster',losses],['Mål gjorda',totalGoals],['Vinstsvit nu',currentStreak],['Bästa vinstsvit',bestStreak],['Rankpoäng',pts],['Season Pass XP',seasonXP]];$('statsGrid').textContent='';data.forEach(([k,v])=>{const c=document.createElement('div');c.className='featureCard';const h=document.createElement('h3');h.textContent=k;const n=document.createElement('div');n.style.fontSize='30px';n.style.fontWeight='800';n.style.color='#fff';n.textContent=Number(v).toLocaleString('sv-SE');c.append(h,n);$('statsGrid').appendChild(c)});$('profileName').textContent='Spelare: '+(pname||'Inte valt namn');$('profileRank').textContent='Rank: '+rankName(pts)+' • '+pts+' poäng';$('profileCar').textContent='Favoritbil: '+((CARS.find(c=>c.id===sel)||CARS[0]).name)}
+function renderCup(){const names=['Du','AI: Nova','AI: Blaze','AI: Storm'];$('cupRound').textContent=tournamentActive?(tournamentRound===0?'KVARTSFINAL':tournamentRound===1?'SEMIFINAL':'FINAL')+' • MATCH '+(tournamentRound+1)+'/3':'8 LAG • KVARTSFINAL';$('cupStatus').textContent=tournamentActive?'Turneringen pågår – '+tournamentWins+' segrar hittills.':'Vinn tre matcher i rad för att lyfta cupen och få 1 000 mynt.';$('cupBracket').textContent='';[['KVARTSFINAL','Du vs Nova'],['SEMIFINAL','Vinnare 1 vs Blaze'],['FINAL','Vinnare 2 vs Storm']].forEach((r,i)=>{const c=document.createElement('div');c.className='featureCard';const h=document.createElement('h3');h.textContent=r[0];const p=document.createElement('p');p.textContent=r[1];const st=document.createElement('p');st.textContent=i<tournamentRound?'✓ Klar':i===tournamentRound&&tournamentActive?'▶ Pågår':'🔒 Låst';c.append(h,p,st);$('cupBracket').appendChild(c)});$('cupStart').textContent=tournamentActive?'Fortsätt turnering':'Starta turnering';}
+function beginTournamentMatch(){ranked=false;free=false;online=false;carMesh[1].visible=true;$('t').textContent='Turbo Pitch 3D • '+(tournamentRound===0?'Kvartsfinal':tournamentRound===1?'Semifinal':'Final');start();$('go').textContent='Spela igen';}
+$('matchTab').onclick=()=>{$('matchPanel').style.display='flex'};
+$('garageTab').onclick=()=>{renderGarage();$('garagePanel').style.display='flex'};
+$('seasonTab').onclick=()=>$('seasonOpen').click();
+$('tournamentTab').onclick=()=>$('tournamentOpen').click();
+$('profileTab').onclick=()=>$('statsOpen').click();
+$('matchAiStart').onclick=()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();$('matchPanel').style.display='none';start()};
+$('matchRankedQueue').onclick=()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();$('matchPanel').style.display='none';$('rg').click()};
+$('matchCasualQueue').onclick=()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();$('matchPanel').style.display='none';$('cg').click()};
+$('matchTraining').onclick=()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();$('matchPanel').style.display='none';startFree()};
+$('garageArenas').onclick=()=>{renderArenas();$('arenaPanel').style.display='flex'};
+$('garageEffects').onclick=()=>{renderEffects();$('effectsPanel').style.display='flex'};
+$('garageOpen').onclick=()=>{renderGarage();$('garagePanel').style.display='flex'};
+$('arenaOpen').onclick=()=>{renderArenas();$('arenaPanel').style.display='flex'};
+$('tournamentOpen').onclick=()=>{renderCup();$('tournamentPanel').style.display='flex'};
+$('statsOpen').onclick=()=>{renderStats();$('statsPanel').style.display='flex'};
+$('effectsOpen').onclick=()=>{renderEffects();$('effectsPanel').style.display='flex'};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).style.display='none');
+$('openShopFromGarage').onclick=()=>{$('garagePanel').style.display='none';renderShop();$('shop').style.display='flex'};
+$('cupStart').onclick=()=>{if(!tournamentActive){tournamentActive=true;tournamentRound=0;tournamentWins=0}$('tournamentPanel').style.display='none';beginTournamentMatch()};
+$('seasonOpen').onclick=()=>{renderSeason();$('season').style.display='flex'};
+// Every tab/panel gets the same obvious exit button back to the main menu.
+function addExitButton(panel){
+  if(!panel||panel.querySelector('.panelExit'))return;
+  const b=document.createElement('button');b.className='panelExit';b.type='button';b.textContent='✕ Till huvudmenyn';
+  b.addEventListener('click',()=>{panel.style.display='none';});
+  panel.insertBefore(b,panel.firstChild);
+}
+['matchPanel','garagePanel','arenaPanel','tournamentPanel','statsPanel','effectsPanel','season','shop'].forEach(id=>addExitButton($(id)));
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  const open=['effectsPanel','arenaPanel','shop','season','garagePanel','matchPanel','tournamentPanel','statsPanel'].map(id=>$(id)).find(el=>el&&getComputedStyle(el).display!=='none');
+  if(open){open.style.display='none';e.stopPropagation();}
+});
+applyArena();renderCup();
+
+buildPlayerCar();lockUI();showMe();renderSeason();const decor=[];scene.traverse(o=>{if(o.isMesh&&(Math.abs(o.position.x)>66||Math.abs(o.position.z)>40))decor.push(o)});
+setQ((()=>{try{const v=localStorage.getItem('tpq');return v===null?0:+v}catch(e){return 2}})());
 kickoff();requestAnimationFrame(loop);
 </script>
 </body>
